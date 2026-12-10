@@ -1,0 +1,5 @@
+@use 'entry';
+
+:export {
+    mobileVW: entry.$mobileVW;
+}
