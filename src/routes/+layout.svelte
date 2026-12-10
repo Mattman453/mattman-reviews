@@ -14,7 +14,7 @@
 	<script src="https://kit.fontawesome.com/0cdd07cc84.js" crossorigin="anonymous"></script>
 </svelte:head>
 
-<div class="header flex">
+<div class="header flex justify-content-space-between align-items-center">
 	<!-- svelte-ignore a11y_consider_explicit_label -->
 	<button class="navigator-button" onclick={() => navigator = !navigator}>
 		{#if !navigator}
@@ -43,8 +43,6 @@
 		height: 2.5em;
 		margin: 0;
 		box-shadow: 0 1px 15px;
-		justify-content: space-between;
-		align-items: center;
 
 		.navigator-button {
 			margin: 0 0.5em;
