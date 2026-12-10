@@ -12,6 +12,7 @@
 <svelte:head>
 	<link rel="icon" href={favicon} />
 	<script src="https://kit.fontawesome.com/0cdd07cc84.js" crossorigin="anonymous"></script>
+	<title>Mattman453's Home</title>
 </svelte:head>
 
 <div class="header flex justify-content-space-between align-items-center">
@@ -28,7 +29,10 @@
 
 {#if navigator}
 	<div class="menu-background" transition:fly={{ x: -$windowInnerWidth, duration: navigatorDuration * 2, easing: cubicOut}}></div>
-	<div class="menu" transition:fly={{ x: $isMobile ? -$windowInnerWidth : -400, duration: navigatorDuration * 2, easing: cubicOut}}></div>
+	<div class="menu flex" transition:fly={{ x: $isMobile ? -$windowInnerWidth : -400, duration: navigatorDuration * 2, easing: cubicOut}}>
+		<a class="title-3" href="/">Home</a>
+		<a class="title-3" href="/reviews">Reviews</a>
+	</div>
 {/if}
 
 {@render children()}
@@ -52,6 +56,7 @@
 			align-items: center;
 			padding: 0;
 			border: 0;
+			cursor: pointer;
 
 			.fa-bars, .fa-xmark {
 				position: absolute;
@@ -64,7 +69,7 @@
 	.menu-background {
 		z-index: 1000;
 		position: fixed;
-		top: 0;
+		top: 2.5em;
 		left: 0;
 		width: 100vw;
 		height: 100vh;
@@ -75,14 +80,24 @@
 	.menu {
 		z-index: 1001;
 		position: fixed;
-		top: 0;
+		top: 2.5em;
 		left: 0;
 		height: 100vh;
 		width: 400px;
 		background: white;
+		flex-direction: column;
+		padding: 1em 0 0 1em;
+		gap: 1em;
 
 		@media screen and (max-width: $mobileVW) {
 			width: 100vw;
 		}
+	}
+
+	.title-3 {
+		color: inherit;
+		text-decoration: none;
+		font-size: 24px;
+		font-style: none;
 	}
 </style>

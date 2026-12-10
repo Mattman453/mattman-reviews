@@ -4,7 +4,7 @@ const collection = db.collection('rooms');
 const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 
 export async function getRooms() {
-    const rooms = await collection.find({});
+    const rooms = await collection.find({}).sort({ _id: 1 });
     return rooms;
 }
 
